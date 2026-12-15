@@ -20,6 +20,15 @@
   </url>
   
   <url>
+    <loc>https://crane3d.com/guide/transform-array-and-mirror.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://crane3d.com/guide/index.html</loc>
     
     <lastmod>2026-12-15</lastmod>
@@ -74,7 +83,7 @@
   </url>
   
   <url>
-    <loc>https://crane3d.com/guide/transform-array-and-mirror.html</loc>
+    <loc>https://crane3d.com/guide/commands/ThreePointRectangleCommand.html</loc>
     
     <lastmod>2026-12-15</lastmod>
     
@@ -156,42 +165,6 @@
   
   <url>
     <loc>https://crane3d.com/guide/commands/transform-and-array.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/RebuildCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/RectangularArrayCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/RefilletFaceCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/RemoveControlPointCommand.html</loc>
     
     <lastmod>2026-12-15</lastmod>
     
@@ -371,7 +344,178 @@
   </url>
   
   <url>
-    <loc>https://crane3d.com/guide/commands/ThreePointRectangleCommand.html</loc>
+    <loc>https://crane3d.com/guide/commands/LineCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/LoftCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/MirrorCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/ModifyContourCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/ModifyFaceCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/MoveCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/MoveControlPointCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/MoveItemCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/MultilineCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/OffsetCurveCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/OffsetFaceCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/PipeCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/PlaceCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/PolygonCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/PurifyFaceCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/RadialArrayCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/RebuildCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/RectangularArrayCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/RefilletFaceCommand.html</loc>
+    
+    <lastmod>2026-12-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/RemoveControlPointCommand.html</loc>
     
     <lastmod>2026-12-15</lastmod>
     
@@ -678,150 +822,6 @@
   
   <url>
     <loc>https://crane3d.com/guide/commands/JoinCurvesCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/LineCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/LoftCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/MirrorCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/ModifyContourCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/ModifyFaceCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/MoveCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/MoveControlPointCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/MoveItemCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/MultilineCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/OffsetCurveCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/OffsetFaceCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/PipeCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/PlaceCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/PolygonCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/PurifyFaceCommand.html</loc>
-    
-    <lastmod>2026-12-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/RadialArrayCommand.html</loc>
     
     <lastmod>2026-12-15</lastmod>
     
