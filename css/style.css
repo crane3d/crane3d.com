@@ -2027,3 +2027,25 @@ html[data-dark=true] img {
 .article-tag-list {
   padding-left: 0rem;
 }
+
+.guide-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide-toc li {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+.guide-toc .guide-separator {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+}
+.guide-toc a.current {
+  font-weight: 600;
+  color: #444;
+}

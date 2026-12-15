@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="content-type" content="text/html; charset=utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"><meta content="yes" name="apple-mobile-web-app-capable"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta content="telephone=no" name="format-detection"><meta name="description" content="Crane3D 是一款基于 SMLib C++ 几何内核与 Electron + Three.js WebGL2 构建的开源 3D NURBS / B-Rep CAD 建模软件。"><title>变换、自由模式、阵列与镜像 | Crane3D</title><link rel="stylesheet" type="text/css" href="/css/style.css?v=1.0.0"><link rel="stylesheet" type="text/css" href="https://unpkg.com/normalize.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/pure-min.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/grids-responsive-min.css"><link rel="stylesheet" href="https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css"><script type="text/javascript" src="https://unpkg.com/jquery/dist/jquery.min.js"></script><link rel="icon" mask="" sizes="any" href="/favicon.ico"><link rel="Shortcut Icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="text/javascript" src="https://unpkg.com/clipboard/dist/clipboard.min.js"></script><script type="text/javascript" src="https://unpkg.com/toastr/build/toastr.min.js"></script><link rel="stylesheet" href="https://unpkg.com/toastr/build/toastr.min.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div class="body_container"><div id="header"><div class="site-name"><h1 class="hidden">变换、自由模式、阵列与镜像</h1><a id="logo" href="/.">Crane3D</a><p class="description">开源 3D NURBS / B-Rep 直接建模 CAD 软件</p></div><div id="nav-menu"><a href="/."><i class="fa fa-home"> 首页</i></a><a class="current" href="/guide/"><i class="fa fa-book"> 使用指南</i></a><a href="/blog/"><i class="fa fa-pencil-square-o"> 开发者说</i></a><a href="/about/"><i class="fa fa-user"> 关于</i></a><a href="https://github.com/crane3d/crane3d" target="_blank" rel="noopener noreferrer"><i class="fa fa-github"> 代码</i></a><a href="/atom.xml"><i class="fa fa-rss"> 订阅</i></a></div></div><div class="pure-g" id="layout"><div class="pure-u-1 pure-u-md-3-4"><div class="content_container"><div class="post"><h1 class="post-title">变换、自由模式、阵列与镜像</h1><div class="post-content"><p>包含上下文智能变换（Move &#x2F; Rotate &#x2F; Scale）、自由模式（Freestyle）、贴合放置、复制与阵列镜像命令。</p>
+<table>
+<thead>
+<tr>
+<th align="left">命令</th>
+<th align="left">名称</th>
+<th align="left">默认快捷键</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="/guide/commands/MoveCommand.html"><code>MoveCommand</code></a></td>
+<td align="left">Move</td>
+<td align="left"><code>G</code></td>
+<td align="left">统一的移动分发命令：根据当前选中的对象类型，自动分发到对应的移动子命令（移动面、移动实体&#x2F;曲线、移动控制点或移动参考图）。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/MoveItemCommand.html"><code>MoveItemCommand</code></a></td>
+<td align="left">MoveItemCommand</td>
+<td align="left">—</td>
+<td align="left">使用三维平移 Gizmo 或精确坐标输入，平移场景中选中的一个或多个实体或曲线。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/MoveControlPointCommand.html"><code>MoveControlPointCommand</code></a></td>
+<td align="left">MoveControlPointCommand</td>
+<td align="left">—</td>
+<td align="left">使用三维平移 Gizmo 或坐标输入框，平移曲线上选中的一个或多个控制点，实时编辑曲线形态。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/FreestyleMoveItemCommand.html"><code>FreestyleMoveItemCommand</code></a></td>
+<td align="left">FreestyleMoveItemCommand</td>
+<td align="left">—</td>
+<td align="left">自由模式对象移动命令：通过点选参考起点（From）与目标终点（To），将选中的实体或曲线精确对齐平移到目标位置。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/FreestyleMoveControlPointCommand.html"><code>FreestyleMoveControlPointCommand</code></a></td>
+<td align="left">FreestyleMoveControlPointCommand</td>
+<td align="left">—</td>
+<td align="left">自由模式控制点移动命令：通过点选参考起点和目标终点，将曲线上选中的一个或多个控制点按精确的相对位移向量移动。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/RotateCommand.html"><code>RotateCommand</code></a></td>
+<td align="left">Rotate</td>
+<td align="left"><code>R</code></td>
+<td align="left">统一的旋转分发命令：根据当前选中的对象类型，自动分发到对应的旋转子命令（倾斜拔模面、旋转实体&#x2F;曲线、旋转控制点或旋转参考图）。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/RotateItemCommand.html"><code>RotateItemCommand</code></a></td>
+<td align="left">RotateItemCommand</td>
+<td align="left">—</td>
+<td align="left">使用三维旋转 Gizmo 或精确角度输入，旋转场景中选中的一个或多个实体或曲线。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/RotateControlPointCommand.html"><code>RotateControlPointCommand</code></a></td>
+<td align="left">RotateControlPointCommand</td>
+<td align="left">—</td>
+<td align="left">使用三维旋转 Gizmo 或角度输入框，将曲线上选中的多个控制点绕旋转中心和指定轴旋转。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/FreestyleRotateItemCommand.html"><code>FreestyleRotateItemCommand</code></a></td>
+<td align="left">FreestyleRotateItemCommand</td>
+<td align="left">—</td>
+<td align="left">自由模式对象旋转命令：通过点选旋转中心、起始参考点与目标对齐点，将实体或曲线绕自定义轴精准旋转对齐。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/FreestyleRotateControlPointCommand.html"><code>FreestyleRotateControlPointCommand</code></a></td>
+<td align="left">FreestyleRotateControlPointCommand</td>
+<td align="left">—</td>
+<td align="left">自由模式控制点旋转命令：通过点选旋转中心、起始参考方向与目标方向，将曲线上选中的多个控制点绕自定义轴精确旋转。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/ScaleCommand.html"><code>ScaleCommand</code></a></td>
+<td align="left">Scale</td>
+<td align="left"><code>S</code></td>
+<td align="left">统一的缩放分发命令：根据当前选中的对象类型，自动分发到对应的缩放子命令（缩放实体&#x2F;曲线、缩放控制点或缩放参考图）。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/ScaleItemCommand.html"><code>ScaleItemCommand</code></a></td>
+<td align="left">ScaleItemCommand</td>
+<td align="left">—</td>
+<td align="left">使用三维缩放 Gizmo 或精确比例输入，对选中的一个或多个实体或曲线执行等比或分轴缩放。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/ScaleControlPointCommand.html"><code>ScaleControlPointCommand</code></a></td>
+<td align="left">ScaleControlPointCommand</td>
+<td align="left">—</td>
+<td align="left">使用三维缩放 Gizmo 或比例输入框，对曲线上选中的多个控制点执行等比或分轴缩放。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/FreestyleItemScaleCommand.html"><code>FreestyleItemScaleCommand</code></a></td>
+<td align="left">FreestyleItemScaleCommand</td>
+<td align="left">—</td>
+<td align="left">自由模式对象缩放命令：通过点选缩放中心（Pivot）、参考起点与目标点，按任意自定义方向与比例精确缩放实体或曲线，便于将模型精准对齐到目标尺寸。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/FreestyleScaleControlPointCommand.html"><code>FreestyleScaleControlPointCommand</code></a></td>
+<td align="left">FreestyleScaleControlPointCommand</td>
+<td align="left">—</td>
+<td align="left">自由模式控制点缩放命令：通过点选缩放中心、参考起点和目标点，按自定义方向与比例缩放曲线上选中的控制点集合。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/PlaceCommand.html"><code>PlaceCommand</code></a></td>
+<td align="left">Place solid or curve</td>
+<td align="left"><code>Ctrl + D</code></td>
+<td align="left">将选中的实体或曲线从一个源参考平面&#x2F;点精准放置（贴合对齐）到目标模型的任意表面法向位置，支持实时调整法向偏移、翻转朝向、绕法向旋转及缩放。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/DuplicateCommand.html"><code>DuplicateCommand</code></a></td>
+<td align="left">Duplicate object</td>
+<td align="left"><code>Shift + D</code></td>
+<td align="left">复制当前选中的实体、曲线、边、面或参考图对象，并在复制完成后自动将选中切换至新副本并进入移动状态（<code>MoveCommand</code>），方便立即摆放副本位置。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/RectangularArrayCommand.html"><code>RectangularArrayCommand</code></a></td>
+<td align="left">Rectangular array</td>
+<td align="left">—</td>
+<td align="left">沿一个或两个自定义方向，将选中的实体或曲线按矩形网格规律阵列复制为多份。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/RadialArrayCommand.html"><code>RadialArrayCommand</code></a></td>
+<td align="left">Radial array</td>
+<td align="left">—</td>
+<td align="left">绕指定旋转中心与轴向，将选中的实体或曲线按环形（极坐标）阵列复制为多份，支持设置总夹角、份数以及沿轴向的二次重复阵列。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/MirrorCommand.html"><code>MirrorCommand</code></a></td>
+<td align="left">Mirror</td>
+<td align="left"><code>Alt + X</code></td>
+<td align="left">沿世界坐标平面（X&#x2F;Y&#x2F;Z 及其负方向）或自定义基准平面镜像复制选中的实体或曲线，支持沿镜像面先切割再对称合并（类似对称建模工作流）。</td>
+</tr>
+<tr>
+<td align="left"><a href="/guide/commands/FreestyleMirrorCommand.html"><code>FreestyleMirrorCommand</code></a></td>
+<td align="left">FreestyleMirrorCommand</td>
+<td align="left">—</td>
+<td align="left">自由模式镜像命令：通过点选两个点（或捕捉平面&#x2F;边）自定义任意方向的镜像对称平面，对选中的实体或曲线执行镜像、切割及合并操作。</td>
+</tr>
+</tbody></table>
+<hr>
+<p><a href="/guide/commands/">← 返回全部命令总览</a></p>
+</div></div></div></div><div class="pure-u-1-4 hidden_mid_and_down"><div id="sidebar"><div class="widget"><div class="widget-title"><i class="fa fa-book"> 使用指南</i></div><ul class="guide-toc"><li class="guide-separator">入门与基础</li><li><a class="current" href="/guide/" title="使用指南首页">使用指南首页</a></li><li><a href="/guide/interface-and-viewport.html" title="1. 界面布局与三维视口">1. 界面布局与三维视口</a></li><li><a href="/guide/selection-and-snapping.html" title="2. 选择系统与几何捕捉">2. 选择系统与几何捕捉</a></li><li><a href="/guide/sketching-and-curves.html" title="3. 草图绘制与自动面域">3. 草图绘制与自动面域</a></li><li><a href="/guide/solid-and-direct-modeling.html" title="4. 实体建模与直接编辑">4. 实体建模与直接编辑</a></li><li><a href="/guide/transform-array-and-mirror.html" title="5. 变换、自由模式、阵列与镜像">5. 变换、自由模式、阵列与镜像</a></li><li><a href="/guide/scene-materials-and-io.html" title="6. 场景管理、材质与文件格式">6. 场景管理、材质与文件格式</a></li><li class="guide-separator">命令参考（73 个内置命令）</li><li><a href="/guide/commands/" title="全部命令与快捷键总览">全部命令与快捷键总览</a></li><li><a href="/guide/commands/sketch-and-primitives.html" title="草图与基本体工具">草图与基本体工具</a></li><li><a href="/guide/commands/sketch-editing.html" title="曲线编辑命令">曲线编辑命令</a></li><li><a href="/guide/commands/solid-modeling.html" title="实体与曲面建模命令">实体与曲面建模命令</a></li><li><a href="/guide/commands/direct-modeling.html" title="直接编辑与拓扑清理">直接编辑与拓扑清理</a></li><li><a href="/guide/commands/transform-and-array.html" title="变换、自由模式、阵列与镜像">变换、自由模式、阵列与镜像</a></li></ul></div></div></div><div class="pure-u-1 pure-u-md-3-4"><div id="footer">Copyright © 2026 <a href="/." rel="nofollow">Crane3D.</a> Powered by<a rel="nofollow" target="_blank" href="https://hexo.io"> Hexo.</a><a rel="nofollow" target="_blank" href="https://github.com/tufu9441/maupassant-hexo"> Theme</a> by<a rel="nofollow" target="_blank" href="https://github.com/pagecho"> Cho.</a></div></div></div><a class="show" id="rocket" href="#top"></a><script type="text/javascript" src="/js/totop.js?v=1.0.0" async></script><script type="text/javascript" src="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.js" async></script><script type="text/javascript" src="/js/fancybox.js?v=1.0.0" async></script><link rel="stylesheet" type="text/css" href="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.css"><script type="text/javascript" src="/js/copycode.js?v=1.0.0" successtext="复制成功！"></script><link rel="stylesheet" type="text/css" href="/css/copycode.css?v=1.0.0"><script type="text/javascript" src="/js/codeblock-resizer.js?v=1.0.0"></script><script type="text/javascript" src="/js/smartresize.js?v=1.0.0"></script></div></body></html>
