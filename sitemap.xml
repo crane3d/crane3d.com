@@ -92,15 +92,6 @@
   </url>
   
   <url>
-    <loc>https://crane3d.com/guide/commands/SphereCommand.html</loc>
-    
-    <lastmod>2026-12-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://crane3d.com/guide/commands/SpiralCommand.html</loc>
     
     <lastmod>2026-12-16</lastmod>
@@ -245,42 +236,6 @@
   </url>
   
   <url>
-    <loc>https://crane3d.com/crane3d-devlog-hello.html</loc>
-    
-    <lastmod>2026-12-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/about/index.html</loc>
-    
-    <lastmod>2026-12-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/archives/index.html</loc>
-    
-    <lastmod>2026-12-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/categories/index.html</loc>
-    
-    <lastmod>2026-12-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://crane3d.com/guide/commands/ActionFaceCommand.html</loc>
     
     <lastmod>2026-12-16</lastmod>
@@ -299,15 +254,6 @@
   </url>
   
   <url>
-    <loc>https://crane3d.com/guide/commands/BridgeCurvesCommand.html</loc>
-    
-    <lastmod>2026-12-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://crane3d.com/guide/commands/CenterBoxCommand.html</loc>
     
     <lastmod>2026-12-16</lastmod>
@@ -318,6 +264,15 @@
   
   <url>
     <loc>https://crane3d.com/guide/commands/CenterCircleCommand.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/BridgeCurvesCommand.html</loc>
     
     <lastmod>2026-12-16</lastmod>
     
@@ -831,6 +786,51 @@
   
   <url>
     <loc>https://crane3d.com/guide/commands/SlotCommand.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/SphereCommand.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/crane3d-devlog-hello.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/about/index.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/archives/index.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/categories/index.html</loc>
     
     <lastmod>2026-12-16</lastmod>
     
