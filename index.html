@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="content-type" content="text/html; charset=utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"><meta content="yes" name="apple-mobile-web-app-capable"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta content="telephone=no" name="format-detection"><meta name="description" content="Crane3D 是一款基于 SMLib C++ 几何内核与 Electron + Three.js WebGL2 构建的开源 3D NURBS / B-Rep CAD 建模软件。"><title>Crane3D | 开源 3D NURBS / B-Rep 直接建模 CAD 软件</title><link rel="stylesheet" type="text/css" href="/css/style.css?v=1.0.0"><link rel="stylesheet" type="text/css" href="https://unpkg.com/normalize.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/pure-min.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/grids-responsive-min.css"><link rel="stylesheet" href="https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css"><script type="text/javascript" src="https://unpkg.com/jquery/dist/jquery.min.js"></script><link rel="icon" mask="" sizes="any" href="/favicon.ico"><link rel="Shortcut Icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="text/javascript" src="https://unpkg.com/clipboard/dist/clipboard.min.js"></script><script type="text/javascript" src="https://unpkg.com/toastr/build/toastr.min.js"></script><link rel="stylesheet" href="https://unpkg.com/toastr/build/toastr.min.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div class="body_container"><div id="header"><div class="site-name"><h1 class="hidden">Crane3D — 开源 3D NURBS / B-Rep CAD 建模软件</h1><a id="logo" href="/.">Crane3D</a><p class="description">开源 3D NURBS / B-Rep 直接建模 CAD 软件</p></div><div id="nav-menu"><a class="current" href="/."><i class="fa fa-home"> 首页</i></a><a href="/guide/"><i class="fa fa-book"> 使用指南</i></a><a href="/blog/"><i class="fa fa-pencil-square-o"> 开发者说</i></a><a href="/about/"><i class="fa fa-user"> 关于</i></a><a href="https://github.com/crane3d/crane3d" target="_blank" rel="noopener noreferrer"><i class="fa fa-github"> 代码</i></a><a href="/atom.xml"><i class="fa fa-rss"> 订阅</i></a></div></div><div class="pure-g" id="layout"><div class="pure-u-1 pure-u-md-4-4"><div class="content_container"><div class="post"><h1 class="post-title">Crane3D — 开源 3D NURBS / B-Rep CAD 建模软件</h1><div class="post-content"><p><img src="/images/crane3d-preview.png" alt="Crane3D 界面预览"></p>
+<p><strong>Crane3D</strong> 是一款基于 <strong>SMLib C++ 几何内核</strong> 与 <strong>Electron + Three.js WebGL2</strong> 构建的开源 3D NURBS &#x2F; B-Rep 桌面 CAD 建模软件，提供面向直接建模与上下文快捷键驱动的直觉式三维工作流。</p>
+<h2 id="核心技术定位"><a href="#核心技术定位" class="headerlink" title="核心技术定位"></a>核心技术定位</h2><ul>
+<li><strong>自主 NURBS &#x2F; B-Rep 几何内核</strong>：采用原生 C++ N-API 插件承载的 <strong>SMLib</strong> 几何内核，支持精确解析曲面与自由曲面实体建模、布尔运算、圆角&#x2F;倒角、抽壳、偏移与直接面编辑。</li>
+<li><strong>上下文智能分发工作流</strong>：同一快捷键（如 <code>G</code> &#x2F; <code>R</code> &#x2F; <code>S</code> &#x2F; <code>X</code> &#x2F; <code>Shell</code>）会根据当前选中的是实体、面、曲线、控制点还是参考图自动路由至对应命令。</li>
+<li><strong>73 个内置建模与编辑命令</strong>：覆盖草图绘制、实体成型、直接面编辑、自由对齐、阵列镜像及多格式工业数据交换。</li>
+</ul>
+<hr>
+<h2 id="核心特性"><a href="#核心特性" class="headerlink" title="核心特性"></a>核心特性</h2><h3 id="1-界面布局与三维视口"><a href="#1-界面布局与三维视口" class="headerlink" title="1. 界面布局与三维视口"></a>1. 界面布局与三维视口</h3><ul>
+<li><strong>全画幅悬浮 HUD 界面</strong>：深色无边框标题栏、左侧快捷工具栏与树形大纲视图（Outliner）、顶部视口控制栏、右侧实时参数对话框及上下文命令推荐栏。</li>
+<li><strong>三维视口导航</strong>：支持中键轨道旋转、右键平移、滚轮缩放、<code>Numpad 5</code> 正交&#x2F;透视切换及标准六视图切换。</li>
+<li><strong>MatCap 与渲染检测模式</strong>：内置常规着色、深色陶瓷、金属车漆、剪影轮廓及水平&#x2F;垂直斑马纹曲面连续性反射检测；支持 <code>Alt + Z</code> X-Ray 透视穿透模式与一键隐藏叠加层。</li>
+<li><strong>构造平面与参考网格</strong>：支持 XY &#x2F; YZ &#x2F; XZ 世界基准面，按 <code>Shift + Space</code> 可将临时构造平面直接对齐到任意选中面。</li>
+</ul>
+<h3 id="2-选择系统与三维几何捕捉"><a href="#2-选择系统与三维几何捕捉" class="headerlink" title="2. 选择系统与三维几何捕捉"></a>2. 选择系统与三维几何捕捉</h3><ul>
+<li><strong>多粒度拓扑选择</strong>：支持控制点（<code>1</code>）、边&#x2F;曲线（<code>2</code>）、面&#x2F;面域（<code>3</code>）、实体&#x2F;参考图（<code>4</code>）及全选模式（<code>5</code> &#x2F; <code>Tab</code>），并支持 <code>Shift + 1/2/3/4</code> 组合启用与 <code>Ctrl + 1/2/3/4</code> 拓扑选择转换。</li>
+<li><strong>X-Ray 穿透拾取</strong>：开启 X-Ray 模式后可直接穿透前表面拾取背面拓扑元素。</li>
+<li><strong>SMLib 驱动的三维捕捉</strong>：支持端点、中点、圆心、曲线交点、实体顶点及网格交点捕捉，并支持 <code>X</code>&#x2F;<code>Y</code>&#x2F;<code>Z</code> 轴向、法向（<code>N</code>）、副法向（<code>B</code>）、切线（<code>T</code>）约束锁定。</li>
+</ul>
+<h3 id="3-草图绘制、曲线编辑与自动面域"><a href="#3-草图绘制、曲线编辑与自动面域" class="headerlink" title="3. 草图绘制、曲线编辑与自动面域"></a>3. 草图绘制、曲线编辑与自动面域</h3><ul>
+<li><strong>统一空间草图绘制</strong>：无需进入独立草图模式，支持直线&#x2F;折线、Hermite &#x2F; Bezier &#x2F; NURBS &#x2F; Cubic Spline 四种样条曲线、矩形、圆与圆弧、椭圆、正多边形、3D 螺旋线、参数方程曲线及工程槽口。</li>
+<li><strong>2D DCEL 自动闭合面域</strong>：共面曲线相交或围合时实时切分生成独立闭合面域（Region），可直接用于拉伸、旋转成型或扫掠。</li>
+<li><strong>丰富曲线编辑</strong>：支持裁剪（<code>T</code>）、偏移（<code>O</code>）、合并（<code>J</code>）、G1&#x2F;G2&#x2F;G3 连续性桥接、拐角圆角、曲线加宽封口、控制点密度重建（<code>Alt + Q</code>）与控制点直接拖拽微调。</li>
+</ul>
+<h3 id="4-实体建模、曲面与直接编辑"><a href="#4-实体建模、曲面与直接编辑" class="headerlink" title="4. 实体建模、曲面与直接编辑"></a>4. 实体建模、曲面与直接编辑</h3><ul>
+<li><strong>基本体与实时布尔</strong>：创建长方体、圆柱体、球体或拉伸&#x2F;管道时，按 <code>Q</code>（并集）&#x2F; <code>W</code>（差集）&#x2F; <code>E</code>（交集）&#x2F; <code>R</code>（新建）即可实时预览布尔结果。</li>
+<li><strong>草图驱动成型</strong>：支持双向拉伸与拔模&#x2F;薄壁（<code>E</code>）、旋转成型、带引导脊线的放样（<code>L</code>）、多姿态扫掠与自定义截面管道（<code>P</code>）。</li>
+<li><strong>圆角、倒角与抽壳</strong>：支持对称&#x2F;不对称圆角（<code>B</code>）、倒角、既有圆角面直接重设半径、实体&#x2F;开口面抽壳、开放片体延伸与实体切割（<code>C</code>）。</li>
+<li><strong>无历史直接面编辑</strong>：支持沿法向推拉偏移面、直接平移面（<code>G</code>）、拔模倾斜面（<code>R</code>）以及删除面&#x2F;清除圆角自动补洞。</li>
+</ul>
+<h3 id="5-变换、自由模式、阵列与镜像"><a href="#5-变换、自由模式、阵列与镜像" class="headerlink" title="5. 变换、自由模式、阵列与镜像"></a>5. 变换、自由模式、阵列与镜像</h3><ul>
+<li><strong>上下文智能变换</strong>：<code>G</code>（移动）&#x2F; <code>R</code>（旋转）&#x2F; <code>S</code>（缩放）按选中对象类型自动分发，支持轴向&#x2F;平面锁定与 <code>V</code> 实时重设基准点（Pivot）。</li>
+<li><strong>自由模式（Freestyle，<code>F</code>）</strong>：通过点选参考几何点完成“点对点”精准移动、对齐旋转、比例缩放与自定义镜像平面。</li>
+<li><strong>贴合放置与阵列镜像</strong>：支持表面法向贴合放置（<code>Ctrl + D</code>）、矩形阵列、环形阵列及镜像对称（<code>Alt + X</code>，支持自动裁切并合并）。</li>
+</ul>
+<h3 id="6-场景管理、材质与多格式交换"><a href="#6-场景管理、材质与多格式交换" class="headerlink" title="6. 场景管理、材质与多格式交换"></a>6. 场景管理、材质与多格式交换</h3><ul>
+<li><strong>Outliner 与状态快照</strong>：树形分组与隔离隐藏管理，支持完整撤销&#x2F;重做及重复上一命令（<code>Shift + R</code>）。</li>
+<li><strong>PBR 物理材质系统</strong>：按 <code>M</code> 打开材质面板，支持金属度、粗糙度、IOR、清漆层、织物光泽、透射率等 18 项物理属性。</li>
+<li><strong>多格式导入导出</strong>：支持原生 <code>.crane</code>（Chunkifier v2）、SMLib <code>.smb</code>、<strong>STEP</strong>（<code>.stp</code> &#x2F; <code>.step</code>）、<strong>IGES</strong>（<code>.igs</code> &#x2F; <code>.iges</code>）精确 B-Rep 交换，以及可配置细分公差的 <strong>OBJ</strong> &#x2F; <strong>STL</strong> 三角网格导出与 <code>.png</code> &#x2F; <code>.jpg</code> 参考图导入。</li>
+</ul>
+<hr>
+<ul>
+<li>源码仓库：<a target="_blank" rel="noopener" href="https://github.com/crane3d/crane3d">github.com&#x2F;crane3d&#x2F;crane3d</a></li>
+<li>更新动态与技术文章：<a href="/blog/">开发者说</a></li>
+</ul>
+</div></div></div></div><div class="pure-u-1 pure-u-md-4-4"><div id="footer">Copyright © 2026 <a href="/." rel="nofollow">Crane3D.</a> Powered by<a rel="nofollow" target="_blank" href="https://hexo.io"> Hexo.</a><a rel="nofollow" target="_blank" href="https://github.com/tufu9441/maupassant-hexo"> Theme</a> by<a rel="nofollow" target="_blank" href="https://github.com/pagecho"> Cho.</a></div></div></div><a class="show" id="rocket" href="#top"></a><script type="text/javascript" src="/js/totop.js?v=1.0.0" async></script><script type="text/javascript" src="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.js" async></script><script type="text/javascript" src="/js/fancybox.js?v=1.0.0" async></script><link rel="stylesheet" type="text/css" href="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.css"><script type="text/javascript" src="/js/copycode.js?v=1.0.0" successtext="复制成功！"></script><link rel="stylesheet" type="text/css" href="/css/copycode.css?v=1.0.0"><script type="text/javascript" src="/js/codeblock-resizer.js?v=1.0.0"></script><script type="text/javascript" src="/js/smartresize.js?v=1.0.0"></script></div></body></html>
