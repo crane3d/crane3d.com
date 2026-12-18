@@ -6,7 +6,7 @@
   <link href="https://crane3d.com/atom.xml" rel="self"/>
   
   <link href="https://crane3d.com/"/>
-  <updated>2026-12-18T11:41:45.348Z</updated>
+  <updated>2026-12-18T11:48:14.433Z</updated>
   <id>https://crane3d.com/</id>
   
   <author>
@@ -21,7 +21,34 @@
     <link href="https://crane3d.com/crane3d-devlog-hello.html"/>
     <id>https://crane3d.com/crane3d-devlog-hello.html</id>
     <published>2026-12-15T10:00:00.000Z</published>
-    <updated>2026-12-18T11:41:45.348Z</updated>
+    <updated>2026-12-18T11:48:14.433Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html"></summary>
+        
+      
+    
+    
+    
+    <category term="开发者说" scheme="https://crane3d.com/categories/%E5%BC%80%E5%8F%91%E8%80%85%E8%AF%B4/"/>
+    
+    
+    <category term="Crane3D" scheme="https://crane3d.com/tags/Crane3D/"/>
+    
+    <category term="SMLib" scheme="https://crane3d.com/tags/SMLib/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>更好的Plasticity：Crane3D</title>
+    <link href="https://crane3d.com/%E6%9B%B4%E5%A5%BD%E7%9A%84Plasticity-Crane3D.html"/>
+    <id>https://crane3d.com/%E6%9B%B4%E5%A5%BD%E7%9A%84Plasticity-Crane3D.html</id>
+    <published>2026-12-15T10:00:00.000Z</published>
+    <updated>2026-12-18T11:48:14.433Z</updated>
     
     
       

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="content-type" content="text/html; charset=utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"><meta content="yes" name="apple-mobile-web-app-capable"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta content="telephone=no" name="format-detection"><meta name="description" content="Crane3D 是一款基于 SMLib C++ 几何内核与 Electron + Three.js WebGL2 构建的开源 3D NURBS / B-Rep CAD 建模软件。"><title>更好的Plasticity：Crane3D | Crane3D</title><link rel="stylesheet" type="text/css" href="/css/style.css?v=1.0.0"><link rel="stylesheet" type="text/css" href="https://unpkg.com/normalize.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/pure-min.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/grids-responsive-min.css"><link rel="stylesheet" href="https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css"><script type="text/javascript" src="https://unpkg.com/jquery/dist/jquery.min.js"></script><link rel="icon" mask="" sizes="any" href="/favicon.ico"><link rel="Shortcut Icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script src="https://www.googletagmanager.com/gtag/js?id=GTM-PP7TV95T" async></script><script>window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'GTM-PP7TV95T');
+</script><script type="text/javascript" src="https://unpkg.com/clipboard/dist/clipboard.min.js"></script><script type="text/javascript" src="https://unpkg.com/toastr/build/toastr.min.js"></script><link rel="stylesheet" href="https://unpkg.com/toastr/build/toastr.min.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div class="body_container"><div id="header"><div class="site-name"><h1 class="hidden">更好的Plasticity：Crane3D</h1><a id="logo" href="/.">Crane3D</a><p class="description">开源 3D NURBS / B-Rep 直接建模 CAD 软件</p></div><div id="nav-menu"><a href="/."><i class="fa fa-home"> 首页</i></a><a href="/guide/"><i class="fa fa-book"> 使用指南</i></a><a href="https://github.com/crane3d/crane3d/wiki" target="_blank" rel="noopener noreferrer"><i class="fa fa-code"> 开发指南</i></a><a class="current" href="/blog/"><i class="fa fa-pencil-square-o"> 开发者说</i></a><a href="/about/"><i class="fa fa-user"> 关于</i></a><a href="https://github.com/crane3d/crane3d" target="_blank" rel="noopener noreferrer"><i class="fa fa-github"> 代码</i></a><a href="/atom.xml"><i class="fa fa-rss"> 订阅</i></a></div></div><div class="pure-g" id="layout"><div class="pure-u-1 pure-u-md-3-4"><div class="content_container"><div class="post"><h1 class="post-title">更好的Plasticity：Crane3D</h1><div class="post-meta">2026-12-15<span> | </span><span class="category"><a href="/categories/%E5%BC%80%E5%8F%91%E8%80%85%E8%AF%B4/">开发者说</a></span></div><div class="post-content"><p>最近把 <strong>Crane3D</strong> 的底层依赖、几何内核稳定性、诊断体系和工程文档集中梳理了一遍，顺手把项目推进到了 v0.7.2。本篇文章从开发者的视角介绍：这个项目为什么从旧版 Plasticity 分叉出来、踩了哪些坑、重构了哪些核心代码，以及接下来的规划。</p>
+<p>开源仓库地址：<a target="_blank" rel="noopener" href="https://github.com/crane3d/crane3d">https://github.com/crane3d/crane3d</a></p>
+<p>文档与主页：<a href="https://crane3d.com/">crane3d.com</a></p>
+<hr>
+<h2 id="一、旧版-Plasticity开源代码"><a href="#一、旧版-Plasticity开源代码" class="headerlink" title="一、旧版 Plasticity开源代码"></a>一、旧版 Plasticity开源代码</h2><p><strong>Plasticity</strong>主要功能是做硬表面建模或工业设计建模，是一款直接建模软件。技术栈：Electron + Node.js + TypeScript + C++ 原生扩展。</p>
+<p>Plasticity 最后一个开源版本是0.6.30，但后续转向商业闭源后，原开源仓库基本停止维护，留下的工程遗留问题其实不少：</p>
+<ol>
+<li><strong>运行环境老旧</strong>：老版 Node.js、Yarn 3、旧版 Electron 和 TypeScript，在现代开发机（尤其是 Windows 11 + 新版 MSVC 工具链）上，依赖安装和本地构建很容易卡壳。</li>
+<li><strong>几何内核与工程化边界模糊</strong>：缺乏系统的内存（ASAN）验证、C++ N-API 异常兜底和跨平台崩溃日志体系，异常崩溃很难定位根因。</li>
+</ol>
+<p><img src="/images/plasticity.png" alt="plasticity"></p>
+<hr>
+<h2 id="二、Crane3D-的定位与整体架构"><a href="#二、Crane3D-的定位与整体架构" class="headerlink" title="二、Crane3D 的定位与整体架构"></a>二、Crane3D 的定位与整体架构</h2><p><img src="/images/crane3d-preview.png" alt="crane3d"></p>
+<p><strong>Crane3D</strong> 的目标很明确：基于开源 LGPL 协议，保留 Plasticity 干净高效的直接建模交互，但把底层<strong>几何内核（SMLib &#x2F; usd-brep）、运行栈、错误处理和工程可观测性</strong>彻底打磨成一套能持续演进的开源 3D NURBS&#x2F;B-Rep CAD 工具。</p>
+<p>整体分层设计如下：</p>
+<p><img src="/images/Crane3D-arch.png" alt="Crane3D分层设计"></p>
+<hr>
+<h2 id="三、启动至今的核心改进点"><a href="#三、启动至今的核心改进点" class="headerlink" title="三、启动至今的核心改进点"></a>三、启动至今的核心改进点</h2><h3 id="1-运行环境与工具链全量升级"><a href="#1-运行环境与工具链全量升级" class="headerlink" title="1. 运行环境与工具链全量升级"></a>1. 运行环境与工具链全量升级</h3><ul>
+<li><strong>运行时与构建</strong>：Node.js 26.15.0、Corepack Yarn 4.19.0（移除旧的 Yarn 3 二进制和插件）、Electron 45.7.0、Electron Forge 8.0.1</li>
+<li><strong>语言与测试</strong>：TypeScript 6.0.3、Jest 30.5.2、ESLint 10.17.0</li>
+</ul>
+<h3 id="2-SMLib-内核离散重构与崩溃根治"><a href="#2-SMLib-内核离散重构与崩溃根治" class="headerlink" title="2. SMLib 内核离散重构与崩溃根治"></a>2. SMLib 内核离散重构与崩溃根治</h3><ul>
+<li><strong>修复 heap-use-after-free（0xC0000005）</strong>：<br>在排查圆形拉伸（circle → planar region → extrude → tessellate）的渲染进程崩溃时，我们定位到 SmBrep::ConvertToPolyBrep 的一个bug：它内部会克隆一个临时 CopyBrep 做离散化，但在销毁 CopyBrep 前只重映射了 SmPolyFace::m_pOriginalFace 和 SmPolyVertex::m_vFaces，漏掉了 SmPolyEdge::m_pOriginalEdgeuse，导致它成了指向已释放内存的悬垂指针。<br>修复方案是在 backends&#x2F;smlib&#x2F;src&#x2F;tessellator.cc 的 ExtractWatertightEdges 中移除对 GetOriginalEdgeuse() 的解引用，严格通过已重映射的 SmPolyFace-&gt;GetOriginalFace() 加边界回退来解析拓扑边。</li>
+<li><strong>重构实体&#x2F;曲面离散策略（Tessellation）</strong>：<ul>
+<li>chordHeightTolerance 改为按 B-Rep 包围盒对角线自适应缩放；</li>
+<li>接入 SmApiTessellate 诊断与 bAllowPartial 局部容错回退，配合 SetOKBackPtrs(FALSE) 做清理；</li>
+<li>沿 OuterPolyLoop 遍历，采用 Newell 平面耳切法（ear-clipping）三角化与按面索引顶点共享；</li>
+<li>提取精确的面变顶点法线（face-varying normals）避免跨锐边法线“串色”，修复薄壁曲面 NURBS 实体因绕序不一致产生的破洞；</li>
+<li>从 SmPolyBrep 直接提取水密边界线框（附带 face-pair 与 SmApiTessellateBoundaries 回退），并在 MeshCreator &#x2F; TessellationOptions 中开放 maxEdgeLength 和 maxAspectRatio 参数。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-N-API-边界加固"><a href="#3-N-API-边界加固" class="headerlink" title="3. N-API 边界加固"></a>3. N-API 边界加固</h3><ul>
+<li><strong>N-API 入口</strong>：在 addon.cc 中检测DeserializeFromSmbFn 的 TypedArray 长度、偏移和非空底层 ArrayBuffer 校验，并给全部 <strong>42 个 N-API 入口</strong>补上 catch (…) ，防止未捕获的 C++ 异常。</li>
+<li><strong>统一内核错误模型</strong>：扩展 KernelOperationError（支持携带 failingTopologyIds），把全部 <strong>24 个建模工厂</strong>及曲线采样逻辑从 Error 升级为结构化 KernelOperationError，并修复 GeometryFactory.update() 更新分支里 doPhantoms() 的异常逃逸问题，同时在 finally 块中释放临时 HandleRef。</li>
+</ul>
+<h3 id="4-按会话隔离的跨平台诊断体系"><a href="#4-按会话隔离的跨平台诊断体系" class="headerlink" title="4. 按会话隔离的跨平台诊断体系"></a>4. 按会话隔离的跨平台诊断体系</h3><p>我们设计并落地了一套诊断架构：</p>
+<ul>
+<li>按会话（Session）隔离保存运行日志；</li>
+<li>跨平台原生崩溃捕获与十六进制退出码格式化（例如明确输出 0xC0000005）；</li>
+<li>记录关键交互与内核调用轨迹；</li>
+<li>内存泄漏监控与本地自检脚本工具。</li>
+</ul>
+<h3 id="5-设计文档与代码联动治理"><a href="#5-设计文档与代码联动治理" class="headerlink" title="5. 设计文档与代码联动治理"></a>5. 设计文档与代码联动治理</h3><p>仓库里整理了九篇核心架构设计文档：</p>
+<ol>
+<li><strong>建立 docs&#x2F;AGENTS.md 规范</strong>：强制要求代码改动与 docs&#x2F;deisgn&#x2F; 设计文档保持同步更新，避免文档随代码演进逐渐腐烂。</li>
+<li><strong>自动化 Wiki 同步</strong>：新增 GitHub Actions 工作流和链接重写脚本，自动把 docs&#x2F; 目录扁平化同步到 GitHub Wiki。</li>
+</ol>
+<hr>
+<h2 id="四、未来规划"><a href="#四、未来规划" class="headerlink" title="四、未来规划"></a>四、未来规划</h2><p>目前仓库的 docs&#x2F;plans&#x2F; 目录已经拆出了几个后续演进方向，接下来大概会按优先级逐步推进：</p>
+<ol>
+<li><strong>几何内核能力补齐与深化</strong>：继续完善 SMLib 后端在复杂倒角、扫掠、放样、缝合及边界条件下的稳定性，评估并打磨与 usd-brep 相关的数据交换和拓扑健壮性。</li>
+<li><strong>GUI 与交互布局演进</strong>：按既定布局草图逐步优化多面板&#x2F;多视口组织、命令面板交互和快捷键配置。</li>
+<li><strong>测试矩阵扩展（docs&#x2F;plans&#x2F;tests.md）</strong>：在现有 C++ 回归测试和 Jest 守护规则基础上，继续扩充真实模型（resource&#x2F;*.crane）的端到端几何回归测试，尽量把拓扑退化和内存问题拦在提交阶段。</li>
+<li><strong>文档与社区生态（docs&#x2F;plans&#x2F;more.md）</strong>：持续完善 crane3d.com 上的中文使用指南、开发者博客和 Wiki 文档，降低外部开发者参与 C++ 内核和前端交互贡献的门槛。</li>
+</ol>
+<hr>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>现阶段 Crane3D 算不上功能最全的 3D CAD，但作为一个从零接盘老代码、一点点把运行栈、内存漏洞、错误处理和诊断底座扶正的开源项目，它的工程地基现在已经扎实很多了。</p>
+<p>如果你也在折腾 <strong>C++ 几何内核（NURBS &#x2F; B-Rep &#x2F; SMLib）</strong>、<strong>Electron 原生扩展调试</strong>，或者对开源 CAD 软件感兴趣，欢迎来 GitHub 提 Issue、看代码、或者一起啃硬骨头：</p>
+<ul>
+<li><strong>GitHub</strong>：<a target="_blank" rel="noopener" href="https://github.com/crane3d/crane3d">https://github.com/crane3d/crane3d</a></li>
+<li><strong>官网文档</strong>：<a href="https://crane3d.com/">https://crane3d.com</a></li>
+</ul>
+<p>本文已发布于公众号：鹤图工坊。</p>
+</div><div class="post-copyright"><script type="text/javascript" src="/js/copyright.js?v=1.0.0" successtext="复制成功！"></script><link rel="stylesheet" type="text/css" href="/css/copyright.css?v=1.0.0"><p><span>本文标题：</span>更好的Plasticity：Crane3D</p><p><span>文章作者：</span>Crane3D Team</p><p><span>发布时间：</span>2026-12-15</p><p><span>原始链接：</span><a href="/更好的Plasticity-Crane3D.html">https://crane3d.com/%E6%9B%B4%E5%A5%BD%E7%9A%84Plasticity-Crane3D.html</a><span class="copy-path"><i class="fa fa-clipboard" data-clipboard-text="https://crane3d.com/%E6%9B%B4%E5%A5%BD%E7%9A%84Plasticity-Crane3D.html"></i></span></p><p><span>版权声明：</span>© 作者原创内容，首发于 crane3d.com 及作者官方公众号，保留一切权利，未经明确书面授权禁止任何个人或机构以任何形式搬运、摘编或用于商业/培训用途。。</p></div><br><div class="tags"><ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Crane3D/" rel="tag">Crane3D</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SMLib/" rel="tag">SMLib</a></li></ul></div><div class="post-nav"><a class="pre" href="/crane3d-devlog-hello.html">Crane3D 开发者说上线</a></div></div></div></div><div class="pure-u-1-4 hidden_mid_and_down"><div id="sidebar"><div class="widget"><div class="author-info"><a class="info-avatar" href="/about/" title="关于"><img class="nofancybox" src="/images/crane3d-preview.png"/></a><p>开源 3D NURBS / B-Rep CAD 建模软件</p><a class="info-icon" href="https://github.com/crane3d/crane3d" title="GitHub" target="_blank" style="margin-inline:5px"> <i class="fa fa-github-square" style="margin-inline:5px"></i></a><a class="info-icon" href="/atom.xml" title="RSS" target="_blank" style="margin-inline:5px"> <i class="fa fa-rss-square" style="margin-inline:5px"></i></a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-folder-o"> 分类</i></div><ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%BC%80%E5%8F%91%E8%80%85%E8%AF%B4/">开发者说</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-star-o"> 标签</i></div><div class="tagcloud"><a href="/tags/Crane3D/" style="font-size: 15px;">Crane3D</a> <a href="/tags/SMLib/" style="font-size: 15px;">SMLib</a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-file-o"> 最近文章</i></div><ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/crane3d-devlog-hello.html">Crane3D 开发者说上线</a></li><li class="post-list-item"><a class="post-list-link" href="/%E6%9B%B4%E5%A5%BD%E7%9A%84Plasticity-Crane3D.html">更好的Plasticity：Crane3D</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-external-link"> 友情链接</i></div><ul></ul><a href="https://github.com/crane3d/crane3d" title="Crane3D GitHub" target="_blank">Crane3D GitHub</a><ul></ul><a href="https://github.com/nkallen/plasticity" title="Plasticity" target="_blank">Plasticity</a></div></div></div><div class="pure-u-1 pure-u-md-3-4"><div id="footer">Copyright © 2026 <a href="/." rel="nofollow">Crane3D.</a> Powered by<a rel="nofollow" target="_blank" href="https://hexo.io"> Hexo.</a><a rel="nofollow" target="_blank" href="https://github.com/tufu9441/maupassant-hexo"> Theme</a> by<a rel="nofollow" target="_blank" href="https://github.com/pagecho"> Cho.</a></div></div></div><a class="show" id="rocket" href="#top"></a><script type="text/javascript" src="/js/totop.js?v=1.0.0" async></script><script type="text/javascript" src="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.js" async></script><script type="text/javascript" src="/js/fancybox.js?v=1.0.0" async></script><link rel="stylesheet" type="text/css" href="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.css"><script type="text/javascript" src="/js/copycode.js?v=1.0.0" successtext="复制成功！"></script><link rel="stylesheet" type="text/css" href="/css/copycode.css?v=1.0.0"><script type="text/javascript" src="/js/codeblock-resizer.js?v=1.0.0"></script><script type="text/javascript" src="/js/smartresize.js?v=1.0.0"></script></div></body></html>
