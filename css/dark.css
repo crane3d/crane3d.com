@@ -1,53 +1,57 @@
-/* Compact Theme Toggle Button (next to RSS in #nav-menu) */
-#header #nav-menu .theme-toggle-btn {
+/* Compact Theme Toggle Button (top-right aligned with site title, above RSS) */
+#header .theme-toggle-btn {
+  position: absolute;
+  top: 62px;
+  right: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-left: 6px;
+  width: 30px;
+  height: 30px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 1px solid #e5e5e5;
   border-radius: 6px;
   background: transparent;
   color: #666;
   cursor: pointer;
-  vertical-align: middle;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-#header #nav-menu .theme-toggle-btn:hover {
-  background: rgba(0, 0, 0, 0.06);
+#header .theme-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: #ccc;
   color: #222;
 }
 
-#header #nav-menu .theme-toggle-btn:focus-visible {
+#header .theme-toggle-btn:focus-visible {
   outline: 2px solid #666;
   outline-offset: 2px;
 }
 
-#header #nav-menu .theme-toggle-btn .theme-icon {
+#header .theme-toggle-btn .theme-icon {
   display: block;
 }
 
-#header #nav-menu .theme-toggle-btn .icon-sun {
+#header .theme-toggle-btn .icon-sun {
   display: none;
 }
 
-html[data-theme="dark"] #header #nav-menu .theme-toggle-btn {
+html[data-theme="dark"] #header .theme-toggle-btn {
+  border-color: var(--border-color);
   color: var(--text-medium);
 }
 
-html[data-theme="dark"] #header #nav-menu .theme-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.09);
+html[data-theme="dark"] #header .theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
   color: var(--text-high);
 }
 
-html[data-theme="dark"] #header #nav-menu .theme-toggle-btn .icon-moon {
+html[data-theme="dark"] #header .theme-toggle-btn .icon-moon {
   display: none;
 }
 
-html[data-theme="dark"] #header #nav-menu .theme-toggle-btn .icon-sun {
+html[data-theme="dark"] #header .theme-toggle-btn .icon-sun {
   display: block;
 }
 
