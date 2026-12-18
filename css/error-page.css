@@ -1,0 +1,145 @@
+/* 404 Error Page */
+.error-page .error-card {
+  max-width: 640px;
+  margin: 48px auto 64px;
+  padding: 44px 32px;
+  text-align: center;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+}
+.error-page .error-code {
+  font-family: "Times New Roman", Georgia, Times, serif;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #333;
+  margin-bottom: 12px;
+}
+.error-page .error-heading {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+}
+.error-page .error-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #666;
+}
+.error-page .error-path {
+  margin: 0 0 24px;
+  padding: 4px 12px;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  background: #f6f6f6;
+  color: #555;
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+.error-page .error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 24px;
+}
+.error-page .error-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.error-page .error-btn.error-btn-primary {
+  background: #333;
+  border: 1px solid #333;
+  color: #fff;
+}
+.error-page .error-btn.error-btn-primary:hover {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+.error-page .error-btn.error-btn-secondary {
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  color: #444;
+}
+.error-page .error-btn.error-btn-secondary:hover {
+  background: #ececec;
+  border-color: #bbb;
+  color: #111;
+}
+.error-page .error-report {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
+.error-page .error-report a {
+  color: #555;
+  text-decoration: underline;
+}
+.error-page .error-report a:hover {
+  color: #000;
+}
+
+html[data-theme=dark] .error-page .error-card {
+  background: var(--bg-surface);
+  border-color: var(--border-color);
+}
+html[data-theme=dark] .error-page .error-code,
+html[data-theme=dark] .error-page .error-heading {
+  color: var(--text-high);
+}
+html[data-theme=dark] .error-page .error-desc {
+  color: var(--text-medium);
+}
+html[data-theme=dark] .error-page .error-path {
+  background: var(--bg-elevated);
+  border-color: var(--border-color);
+  color: var(--text-medium);
+}
+html[data-theme=dark] .error-page .error-btn.error-btn-primary {
+  background: var(--text-high);
+  border-color: var(--text-high);
+  color: var(--bg-main);
+}
+html[data-theme=dark] .error-page .error-btn.error-btn-primary:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #111;
+}
+html[data-theme=dark] .error-page .error-btn.error-btn-secondary {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-high);
+}
+html[data-theme=dark] .error-page .error-btn.error-btn-secondary:hover {
+  background: #323946;
+  border-color: #6e7681;
+  color: #fff;
+}
+html[data-theme=dark] .error-page .error-report {
+  color: var(--text-muted);
+}
+html[data-theme=dark] .error-page .error-report a {
+  color: var(--link-color);
+}
+html[data-theme=dark] .error-page .error-report a:hover {
+  color: var(--link-hover);
+}
+
+@media print, screen and (max-width: 560px) {
+  .error-page .error-card {
+    margin: 24px auto 36px;
+    padding: 32px 20px;
+  }
+}
