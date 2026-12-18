@@ -1,3 +1,56 @@
+/* Compact Theme Toggle Button (next to RSS in #nav-menu) */
+#header #nav-menu .theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+#header #nav-menu .theme-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #222;
+}
+
+#header #nav-menu .theme-toggle-btn:focus-visible {
+  outline: 2px solid #666;
+  outline-offset: 2px;
+}
+
+#header #nav-menu .theme-toggle-btn .theme-icon {
+  display: block;
+}
+
+#header #nav-menu .theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] #header #nav-menu .theme-toggle-btn {
+  color: var(--text-medium);
+}
+
+html[data-theme="dark"] #header #nav-menu .theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-high);
+}
+
+html[data-theme="dark"] #header #nav-menu .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] #header #nav-menu .theme-toggle-btn .icon-sun {
+  display: block;
+}
+
 /* Crane3D Dark Mode (driven by html[data-theme="dark"]) */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -45,10 +98,6 @@ html[data-theme="dark"] #header #nav-menu a.current {
   border: 1px solid var(--border-color) !important;
   border-bottom-color: var(--bg-main) !important;
   background-color: var(--bg-main) !important;
-}
-
-html[data-theme="dark"] #header #nav-menu a.darkmode-toggle {
-  color: var(--text-high) !important;
 }
 
 /* Post & Page Content */
