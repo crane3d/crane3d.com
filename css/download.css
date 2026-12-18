@@ -1,0 +1,203 @@
+/* download page */
+.download-page .download-hero {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eee;
+}
+.download-page .download-lead {
+  margin: 10px 0 14px;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.download-page .download-version-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 13px;
+  color: #6E7173;
+}
+.download-page .download-version-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: #f6f6f6;
+  color: #333;
+  font-weight: 600;
+}
+.download-page .download-release-date {
+  color: #888;
+}
+.download-page .download-version-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.download-page .download-version-links a {
+  color: #555;
+}
+.download-page .download-version-links a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+.download-page .download-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border: 1px solid #e5e5e5;
+  border-left: 3px solid #666;
+  border-radius: 3px;
+  background: #fafafa;
+  color: #555;
+  font-size: 13px;
+}
+.download-page .download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 22px 0 24px;
+}
+.download-page .download-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.download-page .download-card:hover {
+  border-color: #ccc;
+}
+.download-page .download-card.is-recommended {
+  border-color: #444;
+  background: #fcfcfc;
+}
+.download-page .download-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.download-page .download-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #333;
+}
+.download-page .download-card-title i {
+  font-size: 20px;
+  color: #444;
+}
+.download-page .download-os-badge {
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #333;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+.download-page .download-card-sub {
+  margin: 0 0 18px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.download-page .download-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+.download-page .download-action-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.download-page .download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  box-sizing: border-box;
+  width: 100%;
+}
+.download-page .download-btn.download-btn-primary {
+  background: #333;
+  border: 1px solid #333;
+  color: #fff;
+}
+.download-page .download-btn.download-btn-primary:hover {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+.download-page .download-btn.download-btn-secondary {
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  color: #333;
+}
+.download-page .download-btn.download-btn-secondary:hover {
+  background: #ececec;
+  border-color: #bbb;
+  color: #111;
+}
+.download-page .download-asset-meta {
+  font-size: 12px;
+  color: #888;
+  word-break: break-all;
+}
+.download-page .download-extra {
+  margin-bottom: 26px;
+  padding: 12px 16px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  background: #fafafa;
+  font-size: 13px;
+}
+.download-page .download-extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 4px 0;
+}
+.download-page .download-extra-label {
+  color: #555;
+  font-weight: 600;
+}
+.download-page .download-extra-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.download-page .download-extra-links a {
+  color: #555;
+  text-decoration: underline;
+}
+.download-page .download-extra-links a:hover {
+  color: #000;
+}
+.download-page .download-notes {
+  padding-top: 8px;
+  border-top: 1px solid #eee;
+}
+
+@media print, screen and (max-width: 768px) {
+  .download-page .download-grid {
+    grid-template-columns: 1fr;
+  }
+}
