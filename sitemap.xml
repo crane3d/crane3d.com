@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://crane3d.com/tags/index.html</loc>
+    <loc>https://crane3d.com/index.html</loc>
     
     <lastmod>2026-12-18</lastmod>
     
@@ -11,7 +11,7 @@
   </url>
   
   <url>
-    <loc>https://crane3d.com/index.html</loc>
+    <loc>https://crane3d.com/tags/index.html</loc>
     
     <lastmod>2026-12-18</lastmod>
     
@@ -84,51 +84,6 @@
   
   <url>
     <loc>https://crane3d.com/guide/transform-array-and-mirror.html</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/index.html</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/sketch-and-primitives.html</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/sketch-editing.html</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/solid-modeling.html</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://crane3d.com/guide/commands/transform-and-array.html</loc>
     
     <lastmod>2026-12-18</lastmod>
     
@@ -795,6 +750,51 @@
   
   <url>
     <loc>https://crane3d.com/guide/commands/direct-modeling.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/sketch-and-primitives.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/sketch-editing.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/solid-modeling.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://crane3d.com/guide/commands/transform-and-array.html</loc>
     
     <lastmod>2026-12-18</lastmod>
     
